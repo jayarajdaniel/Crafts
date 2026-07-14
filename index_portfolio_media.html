@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jayaraj Daniel | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:'Space Grotesk',sans-serif;
+background:
+radial-gradient(circle at 15% 20%, rgba(124,58,237,.30) 0%, transparent 30%),
+radial-gradient(circle at 80% 25%, rgba(6,182,212,.25) 0%, transparent 30%),
+radial-gradient(circle at 50% 90%, rgba(236,72,153,.18) 0%, transparent 28%),
+linear-gradient(135deg,#050505,#0b0b0f 60%,#050505);
+color:#fff;
+position:relative;
+overflow-x:hidden;
+}
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background-image:
+linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+background-size:42px 42px;
+opacity:.35;
+pointer-events:none;
+z-index:-2;
+}
+body::after{
+content:"";
+position:fixed;
+width:700px;
+height:700px;
+left:-180px;
+top:-180px;
+border-radius:50%;
+background:radial-gradient(circle,rgba(124,58,237,.35),transparent 70%);
+filter:blur(90px);
+animation:floatGlow 16s ease-in-out infinite alternate;
+pointer-events:none;
+z-index:-1;
+}
+@keyframes floatGlow{
+0%{transform:translate(0,0) scale(1);}
+100%{transform:translate(350px,220px) scale(1.25);}
+}
+.hero{
+position:relative;
+overflow:hidden;
+}
+.hero::before{
+content:"";
+position:absolute;
+right:-180px;
+bottom:-180px;
+width:650px;
+height:650px;
+border-radius:50%;
+background:radial-gradient(circle,rgba(6,182,212,.22),transparent 70%);
+filter:blur(100px);
+animation:heroGlow 18s ease-in-out infinite alternate;
+}
+@keyframes heroGlow{
+0%{transform:translate(0,0);}
+100%{transform:translate(-220px,-120px);}
+}
+
+header{position:sticky;top:0;background:#0a0a0acc;backdrop-filter:blur(10px);padding:18px 8%;display:flex;justify-content:space-between;align-items:center}
+nav a{color:#fff;text-decoration:none;margin-left:20px}
+.hero{min-height:90vh;display:grid;place-items:center;text-align:center;padding:40px}
+.hero h1{font-size:72px}
+.hero h1 span{background:linear-gradient(90deg,#7B61FF,#00D4FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{max-width:700px;margin:20px auto;color:#bbb;line-height:1.8}
+.btn{display:inline-block;margin:10px;padding:14px 28px;border-radius:40px;background:#7B61FF;color:#fff;text-decoration:none}
+section{padding:80px 8%}
+h2{font-size:42px;margin-bottom:10px}
+.sub{color:#888;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#111;padding:20px;border-radius:18px;border:1px solid #222}
+.gallery{column-count:4;column-gap:16px}
+.gallery img{width:100%;margin-bottom:16px;border-radius:16px;display:block;background:#222}
+@media(min-width:1600px){.gallery{column-count:10}}
+@media(max-width:1200px){.gallery{column-count:6}}
+@media(max-width:900px){.gallery{column-count:4}}
+@media(max-width:600px){.gallery{column-count:2}}
+.video{aspect-ratio:16/9;background:#1b1b1b;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#777}
+footer{text-align:center;padding:40px;color:#888;border-top:1px solid #222}
+
+.design-category{margin-bottom:90px}
+.design-category h3{font-size:32px;margin-bottom:30px;display:inline-block;position:relative}
+.design-category h3:after{content:"";position:absolute;left:0;bottom:-8px;width:60%;height:3px;background:linear-gradient(90deg,#7B61FF,#00D4FF);border-radius:99px}
+.design-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.design-gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;transition:.4s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.design-gallery img:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 25px 60px rgba(124,58,237,.35)}
+.contact-wrapper{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px}
+.contact-card{padding:40px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(20px);transition:.4s}
+.contact-card:hover{transform:translateY(-10px);background:rgba(124,58,237,.12);box-shadow:0 25px 60px rgba(124,58,237,.25)}
+.contact-card h3{margin-bottom:18px}
+.contact-card a{color:#ddd;text-decoration:none;word-break:break-word}
+.contact-card a:hover{color:#00D4FF}
+
+
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(300px,1fr));gap:28px;margin-top:50px}
+.category-card{background:#111116;border:1px solid #232333;border-radius:28px;padding:38px;min-height:200px;display:flex;justify-content:space-between;align-items:flex-end;cursor:pointer;transition:.35s}
+.category-card:hover{transform:translateY(-8px);border-color:#7B61FF;box-shadow:0 20px 50px rgba(124,58,237,.2)}
+.category-card h3{font-size:2rem;line-height:1.15}
+.category-card p{margin-top:10px;color:#888}
+.arrow{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#181821;font-size:22px;transition:.3s}
+.category-card:hover .arrow{transform:translateX(8px);background:#7B61FF}
+.gallery-panel{display:none;margin-top:60px;padding-top:20px;border-top:1px solid #222}
+.gallery-panel.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.category-grid{grid-template-columns:1fr}}
+
+
+/* ===== Updated Graphic Design Gallery ===== */
+
+.gallery-panel{
+    display:none;
+    margin-top:50px;
+    padding-top:30px;
+    border-top:1px solid rgba(255,255,255,.08);
+    animation:fade .4s ease;
+}
+
+.gallery-panel.active{
+    display:block;
+}
+
+.gallery-panel h3{
+    font-size:34px;
+    font-weight:700;
+    margin-bottom:30px;
+    color:#fff;
+    letter-spacing:.5px;
+}
+
+.design-gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:16px;
+}
+
+.design-gallery img{
+    width:100%;
+    aspect-ratio:4/5;
+    object-fit:cover;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.08);
+    cursor:pointer;
+    transition:.35s ease;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+.design-gallery img:hover{
+    transform:translateY(-6px) scale(1.03);
+    box-shadow:0 20px 40px rgba(124,58,237,.35);
+}
+
+</style>
+
+<style>
+.design-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.design-gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.ai-project{margin:70px 0}
+.ai-layout{display:grid;grid-template-columns:320px 1fr;gap:30px;align-items:start}
+.ai-video video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#1a1a1a}
+.ai-gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.ai-gallery img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px}
+@media(max-width:1000px){
+.ai-layout{grid-template-columns:1fr}
+.ai-gallery{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+
+<style>
+:root{
+--glass-bg:rgba(255,255,255,.08);
+--glass-border:rgba(255,255,255,.18);
+--glass-shadow:0 8px 30px rgba(0,0,0,.25);
+--blur:22px;
+}
+header{position:fixed!important;top:18px;left:50%;transform:translateX(-50%);width:92%;background:var(--glass-bg)!important;backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));border:1px solid var(--glass-border);border-radius:24px;box-shadow:var(--glass-shadow);z-index:9999}
+nav a{padding:10px 16px;border-radius:14px;transition:.3s}
+nav a:hover{background:rgba(255,255,255,.08)}
+.btn,.category-card,.contact-card{background:rgba(255,255,255,.08)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.15)!important;box-shadow:0 10px 35px rgba(0,0,0,.18)}
+.category-card{position:relative;overflow:hidden}
+.category-card:before{content:'';position:absolute;width:220px;height:220px;top:-90px;right:-90px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);filter:blur(22px)}
+.category-card:hover{transform:translateY(-8px);background:rgba(255,255,255,.12)!important}
+.design-gallery img{border-radius:18px!important;border:1px solid rgba(255,255,255,.12)!important}
+.design-gallery img:hover{box-shadow:0 15px 35px rgba(255,255,255,.12)}
+.liquid-orb{position:fixed;width:380px;height:380px;right:-120px;top:80px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(124,58,237,.12),transparent);filter:blur(55px);pointer-events:none;z-index:-1;animation:lf 8s ease-in-out infinite alternate}
+@keyframes lf{from{transform:translateY(0)}to{transform:translateY(80px)}}
+</style>
+</head>
+<body>
+<div class="liquid-orb"></div>
+
+<header>
+<h3>JD.</h3>
+<nav>
+<a href="#design">Graphic Design</a>
+<a href="#video">Video Editing</a>
+<a href="#ai">AI Creation</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<div>
+<h1>JAYARAJ <span>DANIEL</span></h1>
+<h3>Graphic Designer • Video Editor • AI Content Creator</h3>
+<p>I create brand identities, marketing creatives, cinematic video edits and AI-generated visual content for businesses, hotels, restaurants and digital brands.</p>
+<a class="btn" href="#design">View Portfolio</a>
+</div>
+</section>
+
+
+
+<section id="design">
+<h2>Graphic Design</h2>
+<p class="sub">High-impact multi-disciplinary brand identities, modern marketing solutions and premium campaign designs.</p>
+
+<div class="category-grid">
+
+<div class="category-card" onclick="toggleGallery('social')">
+<div>
+<h3>Social Media<br>Creatives</h3>
+<p>6 Projects</p>
+</div>
+<div class="arrow">→</div>
+</div>
+
+<div class="category-card" onclick="toggleGallery('restaurant')">
+<div>
+<h3>Restaurant<br>Promotions</h3>
+<p>6 Projects</p>
+</div>
+<div class="arrow">→</div>
+</div>
+
+<div class="category-card" onclick="toggleGallery('hotel')">
+<div>
+<h3>Hotel<br>Campaigns</h3>
+<p>6 Projects</p>
+</div>
+<div class="arrow">→</div>
+</div>
+
+<div class="category-card" onclick="toggleGallery('brand')">
+<div>
+<h3>Brand Identity &<br>Logo Design</h3>
+<p>6 Projects</p>
+</div>
+<div class="arrow">→</div>
+</div>
+
+</div>
+<div id="social" class="gallery-panel"><h3>Social Media Creatives</h3><div class="design-gallery"><img src="https://picsum.photos/id/100/800/1000" alt=""><img src="https://picsum.photos/id/101/800/1000" alt=""><img src="https://picsum.photos/id/102/800/1000" alt=""><img src="https://picsum.photos/id/103/800/1000" alt=""><img src="https://picsum.photos/id/104/800/1000" alt=""><img src="https://picsum.photos/id/105/800/1000" alt=""></div></div><div id="restaurant" class="gallery-panel"><h3>Restaurant Promotions</h3><div class="design-gallery"><img src="https://picsum.photos/id/106/800/1000" alt=""><img src="https://picsum.photos/id/107/800/1000" alt=""><img src="https://picsum.photos/id/108/800/1000" alt=""><img src="https://picsum.photos/id/109/800/1000" alt=""><img src="https://picsum.photos/id/110/800/1000" alt=""><img src="https://picsum.photos/id/111/800/1000" alt=""></div></div><div id="hotel" class="gallery-panel"><h3>Hotel Campaigns</h3><div class="design-gallery"><img src="https://picsum.photos/id/112/800/1000" alt=""><img src="https://picsum.photos/id/113/800/1000" alt=""><img src="https://picsum.photos/id/114/800/1000" alt=""><img src="https://picsum.photos/id/115/800/1000" alt=""><img src="https://picsum.photos/id/116/800/1000" alt=""><img src="https://picsum.photos/id/117/800/1000" alt=""></div></div><div id="brand" class="gallery-panel"><h3>Brand Identity & Logo Design</h3><div class="design-gallery"><img src="https://picsum.photos/id/118/800/1000" alt=""><img src="https://picsum.photos/id/119/800/1000" alt=""><img src="https://picsum.photos/id/120/800/1000" alt=""><img src="https://picsum.photos/id/121/800/1000" alt=""><img src="https://picsum.photos/id/122/800/1000" alt=""><img src="https://picsum.photos/id/123/800/1000" alt=""></div></div></section>
+
+
+
+<section id="video">
+<h2>Video Editing</h2>
+<p class="sub">Commercial edits & cinematic reels</p>
+<div class="grid">
+<video class="video" controls poster="https://picsum.photos/id/310/720/1280"><source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+<video class="video" controls poster="https://picsum.photos/id/320/720/1280"><source src="https://www.w3schools.com/html/mov_bbb.mp4"></video>
+<video class="video" controls poster="https://picsum.photos/id/330/720/1280"><source src="https://www.w3schools.com/html/movie.mp4"></video>
+</div>
+</section>
+
+
+<section id='ai'><h2>AI Creation Showcase</h2><p class='sub'>3 AI videos with 5 screenshots each</p><div class='ai-project'><h3>AI Project 1</h3><div class='ai-layout'><div class='ai-video'><video controls poster='https://placehold.co/720x1280/222/fff?text=AI+Video+1'><source src='https://www.w3schools.com/html/mov_bbb.mp4'></video></div><div class='ai-gallery'><img src='https://placehold.co/720x1280/161616/FFFFFF?text=P1+Shot+1'><img src='https://placehold.co/720x1280/161616/FFFFFF?text=P1+Shot+2'><img src='https://placehold.co/720x1280/161616/FFFFFF?text=P1+Shot+3'><img src='https://placehold.co/720x1280/161616/FFFFFF?text=P1+Shot+4'><img src='https://placehold.co/720x1280/161616/FFFFFF?text=P1+Shot+5'></div></div></div><div class='ai-project'><h3>AI Project 2</h3><div class='ai-layout'><div class='ai-video'><video controls poster='https://placehold.co/720x1280/222/fff?text=AI+Video+2'><source src='https://www.w3schools.com/html/mov_bbb.mp4'></video></div><div class='ai-gallery'><img src='https://placehold.co/720x1280/161616/FFFFFF?text=P2+Shot+1'><img src='https://placehold.co/720x1280/161616/FFFFFF?text=P2+Shot+2'><img src='https://placehold.co/720x1280/161616/FFFFFF?text=P2+Shot+3'><img src='https://placehold.co/720x1280/161616/FFFFFF?text=P2+Shot+4'><img src='https://placehold.co/720x1280/161616/FFFFFF?text=P2+Shot+5'></div></div></div><div class='ai-project'><h3>AI Project 3</h3><div class='ai-layout'><div class='ai-video'><video controls poster='https://placehold.co/720x1280/222/fff?text=AI+Video+3'><source src='https://www.w3schools.com/html/mov_bbb.mp4'></video></div><div class='ai-gallery'><img src='https://placehold.co/720x1280/161616/FFFFFF?text=P3+Shot+1'><img src='https://placehold.co/720x1280/161616/FFFFFF?text=P3+Shot+2'><img src='https://placehold.co/720x1280/161616/FFFFFF?text=P3+Shot+3'><img src='https://placehold.co/720x1280/161616/FFFFFF?text=P3+Shot+4'><img src='https://placehold.co/720x1280/161616/FFFFFF?text=P3+Shot+5'></div></div></div></section>
+
+<section id="contact">
+<h2>Let's Work Together</h2>
+<p class="sub">Have a project in mind? Let's create something exceptional.</p>
+<div class="contact-wrapper">
+<div class="contact-card"><h3>📧 Email</h3><a href="mailto:jayarajdaniel122003@gmail.com">jayarajdaniel122003@gmail.com</a></div>
+<div class="contact-card"><h3>🎨 Behance</h3><a href="https://www.behance.net/djraj12" target="_blank">behance.net/djraj12</a></div>
+<div class="contact-card"><h3>💼 LinkedIn</h3><a href="#">linkedin.com/in/yourprofile</a></div>
+<div class="contact-card"><h3>💻 GitHub</h3><a href="#">github.com/yourprofile</a></div>
+</div>
+</section>
+
+<footer>
+© 2026 Jayaraj Daniel • Graphic Designer • Video Editor • AI Content Creator
+</footer>
+
+
+<script>
+function toggleGallery(id){
+document.querySelectorAll('.gallery-panel').forEach(el=>el.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
